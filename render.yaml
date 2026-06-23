@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: anon-chat-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python -m src.main
+    healthCheckPath: /healthz
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: google/gemini-2.5-flash-lite
+      - key: OPENROUTER_FALLBACKS
+        value: google/gemini-2.5-flash,nousresearch/hermes-3-llama-3.1-405b:free
+      - key: HISTORY_SIZE
+        value: "30"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: PYTHONUNBUFFERED
+        value: "1"
